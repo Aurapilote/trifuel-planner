@@ -9,6 +9,7 @@ export const RACE_DISTANCES = {
 
 export type RaceDistance = keyof typeof RACE_DISTANCES;
 
+// Legacy types (kept for backward compatibility)
 export type Sex = "male" | "female" | "other";
 export type TrainingVolume = "low" | "medium" | "high";
 export type MainGoal = "finish" | "finish strong" | "performance";
@@ -49,6 +50,37 @@ export interface FormInput {
   calendar_provider: CalendarProvider;
 }
 
+// New onboarding types
+export type OnboardingSex = "Male" | "Female" | "Other";
+export type OnboardingRaceDistance = "Sprint" | "Olympic" | "70.3" | "Full" | string; // Custom as string
+export type OnboardingDietaryPreference = "None" | "Vegetarian" | "Vegan" | "Pescatarian" | "Other";
+
+export interface OnboardingPayload {
+  // Step 1: Personal information
+  sex: OnboardingSex;
+  age: number;
+  heightCm: number;
+  weightKg: number;
+
+  // Step 2: Competition details
+  raceDistance: OnboardingRaceDistance;
+  raceDate: string; // ISO date string
+  trainingDaysPerWeek: number;
+  swimHours: number;
+  bikeHours: number;
+  runHours: number;
+  weeksUntilRace: number; // Computed
+
+  // Step 3: Nutrition preferences
+  dietaryPreference: OnboardingDietaryPreference;
+  allergies: string[];
+  dislikedFoods: string;
+  mealsPerDay: number;
+
+  // Step 4: Reminder time
+  reminderTime: string; // HH:MM format
+}
+
 export interface Meal {
   type: "breakfast" | "lunch" | "dinner" | "snack";
   name: string;
@@ -67,4 +99,3 @@ export interface DayPlan {
   meals: Meal[];
   hydration_note?: string;
 }
-
